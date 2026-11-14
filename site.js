@@ -11,9 +11,13 @@
       location.replace("cv.html?v=20261011");
       return;
     }
+    if (location.hash === "#about" || location.hash === "#/about") {
+      location.replace("#top");
+      return;
+    }
     var match = /^#\/([a-z]*)$/.exec(location.hash);
     if (match) {
-      var id = ["research", "about", "contact"].includes(match[1]) ? match[1] : "top";
+      var id = ["research", "contact"].includes(match[1]) ? match[1] : "top";
       location.replace("#" + id);
     }
   }
