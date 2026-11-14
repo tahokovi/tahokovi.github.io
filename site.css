@@ -720,3 +720,21 @@ div.cv-more-body { max-width: 37rem; }
   .section { break-inside: avoid-page; }
   a { color: inherit; }
 }
+
+/* ---------- Homepage abstracts and direct links to research entries (November 2026) ---------- */
+
+/* The disclosure is the last row of an entry's single content column, at every width. */
+.work { grid-template-areas: "meta" "title" "people" "venue" "links" "abstract"; }
+.work > .cv-more { grid-area: abstract; }
+
+/* A link to one entry, such as #rent-control-supply, tints that entry's title the way a section link
+   tints its heading. Reduced motion shows the tint without the fade. */
+.work-title, .cv-entry > .cv-paper { --arrival-rest: transparent; border-radius: 2px; }
+.work:target .work-title, .cv-entry:target > .cv-paper { animation: arrive 2s var(--ease-out); }
+@media (max-width: 63.99rem) {
+  /* Below 64rem the CV pins each section heading under the header; land clear of both. */
+  .cv-entry[id] { scroll-margin-top: 3.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work:target .work-title, .cv-entry:target > .cv-paper { background-color: var(--tint); }
+}

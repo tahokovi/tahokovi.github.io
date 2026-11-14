@@ -22,6 +22,7 @@
 
   var research = document.getElementById("research");
   var filters = research && research.querySelector(".filters");
+  var showAllResearch = null;
   if (filters) {
     var buttons = Array.from(filters.querySelectorAll("button[data-filter]"));
     var blocks = Array.from(research.querySelectorAll(".block[data-block]"));
@@ -35,7 +36,8 @@
       count.textContent = entries.length;
       btn.appendChild(document.createTextNode(" "));
       btn.appendChild(count);
-      btn.addEventListener("click", function () {
+      // animate is false when a direct link, not the reader, changes the filter.
+      function select(animate) {
         if (btn.getAttribute("aria-pressed") === "true") return;
         buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
         if (key === "all") research.removeAttribute("data-filter");
@@ -43,7 +45,7 @@
         status.textContent = btn.dataset.status.replace(/\.$/, "") + ": " + entries.length +
           (entries.length === 1 ? " entry." : " entries.");
         blocks.forEach(function (block) { block.classList.remove("is-entering"); });
-        if (!reducedMotion.matches) {
+        if (animate && !reducedMotion.matches) {
           // Restart only the short, user-triggered reveal; default content is visible.
           void research.offsetWidth;
           blocks.filter(function (block) { return key === "all" || block.dataset.block === key; })
@@ -53,13 +55,34 @@
             });
         }
         window.dispatchEvent(new Event("resize"));
-      });
+      }
+      btn.addEventListener("click", function () { select(true); });
+      if (key === "all") showAllResearch = function () { select(false); };
     });
     blocks.forEach(function (block) {
       block.addEventListener("animationend", function () { block.classList.remove("is-entering"); });
     });
     filters.hidden = false;
   }
+
+  // Direct links to one research entry, such as #rent-control-supply, on either page.
+  // The browser scrolls to the entry and CSS tints its title; this adds what needs script:
+  // showing an entry the current filter hides, and opening an authored paper's abstract.
+  function revealEntry() {
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    var entry = id && document.getElementById(id);
+    if (!entry || !research || !research.contains(entry) || !entry.matches(".work, .cv-entry")) return;
+    var hidden = entry.getClientRects().length === 0;
+    if (hidden && showAllResearch) showAllResearch();
+    var abstract = entry.querySelector("details[data-open-on-link]");
+    if (abstract) abstract.open = true;
+    // A hidden target gave the browser nowhere to scroll. CSS sets the offset below the sticky
+    // header and whether the movement is smooth, so reduced motion gets an instant jump.
+    if (hidden) entry.scrollIntoView();
+  }
+  revealEntry();
+  window.addEventListener("hashchange", revealEntry);
 
   // At most one update per rendered frame, and only after scrolling or layout changes.
   // Reading the handful of section positions also handles open disclosures and filter changes.
