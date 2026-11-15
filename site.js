@@ -35,11 +35,6 @@
       var key = btn.dataset.filter;
       var entries = key === "all" ? research.querySelectorAll(".work") :
         research.querySelectorAll('.block[data-block="' + key + '"] .work');
-      var count = document.createElement("span");
-      count.className = "filter-count";
-      count.textContent = entries.length;
-      btn.appendChild(document.createTextNode(" "));
-      btn.appendChild(count);
       // animate is false when a direct link, not the reader, changes the filter.
       function select(animate) {
         if (btn.getAttribute("aria-pressed") === "true") return;
