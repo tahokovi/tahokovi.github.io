@@ -54,13 +54,13 @@ def tex(text):
     return ''.join(replacements.get(c, c) for c in text)
 
 
-def inline(node):
+def inline(node, bold=True):
     if has(node, 'sr-only'):
         return ''
     body = tex(node.text)
     for child in node:
-        value = inline(child)
-        if child.tag == 'strong':
+        value = inline(child, bold)
+        if child.tag == 'strong' and bold:
             value = r'\textbf{' + value + '}'
         elif child.tag in {'em', 'i'}:
             value = r'\emph{' + value + '}'
@@ -123,7 +123,10 @@ def experience(node):
     if supervisor is not None:
         result += text(supervisor) + '\\par\n'
     duties = child(node, 'cv-duties')
-    result += '\\begin{itemize}\n' + ''.join('\\item '+text(c)+'\n' for c in duties) + '\\end{itemize}\n\\vspace{4pt}\n'
+    if duties is not None:
+        # Plain bullets in print: drop the web's bold lead phrases, keep italic titles.
+        result += '\\begin{itemize}\n' + ''.join('\\item '+inline(c, bold=False)+'\n' for c in duties) + '\\end{itemize}\n'
+    result += '\\vspace{4pt}\n'
     return result
 
 
