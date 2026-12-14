@@ -1,0 +1,51 @@
+/* The full-size Fan keeps the selected type scale without the comparison strip. */
+html:not([data-phase]){overflow-x:clip}
+/* Canvas dimensions round to whole pixels at fractional browser zoom. */
+#landscape .impression,#landscape .negative{overflow:clip}
+.view.locked:not(.entering){transition:none}
+html[data-fan]:not(.exploring) .view[data-view=research].glimpse{display:block}
+#menu #home{position:absolute;bottom:1rem;left:0;min-height:44px;color:var(--dim);font-weight:550}
+#menu #home:hover{color:var(--cardinal)}
+.view .section h2,.view .page-head h1,.cv-title-name,#contact .contact-email,
+#menu .intro-name,#menu .branch .heading,#menu #root-label,.entry h2,
+#menu .reading .work .work-title{font-weight:600}
+#menu .intro-name{letter-spacing:-.025em}
+html:not(.exploring) #menu nav a{font-weight:600;font-size:clamp(2.35rem,min(5.2vw,9.5svh),5.7rem)}
+.exploring #menu #root-label{font-weight:600;letter-spacing:-.046em}
+.exploring #menu .intro-role,.exploring #menu .motion-control,#menu .reading .work .work-meta,
+#menu #home{font-size:clamp(.9rem,1.03vw,1.1rem)}
+#menu .reading .work .work-title{font-size:clamp(1.3rem,1.76vw,1.95rem)}
+#menu .reading .work>:not(.work-meta,.work-title),.synopsis p{font-size:clamp(1rem,1.2vw,1.24rem);line-height:1.36}
+.synopsis p{margin:.55em 0 0;letter-spacing:0}
+.synopsis p+p{margin-top:1.1em}
+.word sup{font-variant-numeric:lining-nums}
+@media(min-width:43.01rem){
+  .exploring #menu{padding-bottom:3.4rem;min-height:34rem}
+  .exploring #menu #root-label{margin-top:1.4svh;font-size:clamp(4.25rem,min(8.4vw,13svh),9rem)}
+  #branches:not([hidden]){margin-top:clamp(2.5rem,8.2svh,6.6rem)}
+  #menu .branch .heading{font-size:clamp(1.3rem,2.52vw,3rem);padding-bottom:.32em}
+}
+@media(min-width:43.01rem) and (max-height:47rem){
+  .exploring #menu{padding-top:.6rem}
+  .exploring #menu #root-label{margin-top:.1rem}
+  .synopsis p+p{margin-top:.72em}
+  .synopsis p{line-height:1.25}
+}
+@media(max-width:43rem){
+  html:not(.exploring) #menu nav a{font-size:clamp(2.2rem,6.3svh,3.6rem)}
+  .exploring #menu .intro-role{font-size:.85rem}
+  .exploring #menu nav{gap:4vw}
+  .exploring #menu nav a{font-size:4.7vw}
+  .exploring #menu #root-label{font-size:14vw}
+  .exploring #menu{min-height:40rem}
+  .synopsis p{margin-top:.1rem}
+}
+
+#menu a#bio{color:var(--cardinal);font-weight:600;text-decoration:underline;text-underline-offset:.18em}
+.view #about{max-width:42rem;margin-inline:auto}
+.view #about .section-lead{font-size:clamp(var(--t-read),1.3vw,1.1875rem);max-width:100%}
+.view #about .cv-subhead{font-size:var(--t-title);color:var(--cardinal)}
+.view #about .cv-duties li+li{margin-top:.75em}
+.view #about strong{font-weight:620}
+.view #about strong a{color:inherit;text-decoration-color:var(--bar);text-decoration-thickness:1px}
+.view #about strong a:is(:hover,:focus-visible){color:var(--cardinal);text-decoration-color:currentColor}

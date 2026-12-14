@@ -1,0 +1,20 @@
+/* Adobe Source Sans 3, 3.52.0. Full faces include Hawaiian letters and navigation symbols. */
+@font-face {
+  font-family: "Source Sans 3";
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("./SourceSans3VF-Upright.ttf.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+  src: url("./SourceSans3VF-Italic.ttf.woff2") format("woff2");
+}
+html:root {
+  --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --serif: var(--sans);
+}
+body,button,input,select,textarea,code,kbd,pre,samp {font-family:var(--sans)}

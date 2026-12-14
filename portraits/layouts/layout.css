@@ -1,0 +1,103 @@
+:root{--bar-height:0px;--page-height:calc(100svh - var(--bar-height))}
+[data-compare]{--bar-height:3.35rem}
+.choices{position:relative;z-index:3;background:var(--paper);display:flex;gap:clamp(.7rem,3vw,3rem);height:var(--bar-height);align-items:center;justify-content:center}
+.choices a{padding:.8rem 0;color:#514b44;text-decoration:none;font-size:clamp(.78rem,2.8vw,.96rem)}
+.choices a[aria-current]{color:#8c1515;font-weight:650}
+.choices a:hover{text-decoration:underline}
+html[data-open]:not([data-open=""]) .choices{display:none}
+#menu{min-height:var(--page-height)}
+.ambience{top:var(--bar-height)}
+#menu .photo{border-radius:0;mask-image:none;pointer-events:none}
+.bio-block{display:contents}
+.crop{position:absolute;inset:0;overflow:hidden}
+.photo img{display:block;height:auto}
+
+/* A close portrait and the author's name form a single byline. */
+.oval .ambience{background:radial-gradient(ellipse 52% 70% at -4% 42%,#edddd5,transparent 93%),linear-gradient(125deg,#faf8f4,#fcfcfa 64%,#f6f2ec)}
+.oval #menu .photo{border-radius:50%;aspect-ratio: .85;max-width:14.6rem;justify-self:center}
+.oval .photo img{width:342%;top:-52%;bottom:auto;transform:translateX(-57.3%)}
+@media(min-width:56rem){
+ .oval .spread{grid-template-columns:19% 43% 26%;column-gap:6%;max-width:80rem}
+ .oval .profile{max-width:30rem}
+ .oval .intro-name{font-size:clamp(1.8rem,3.42vw,3.1rem)}
+ .oval .intro-role{max-width:24em}
+ .oval #menu nav{justify-self:end}
+}
+
+/* A full-width photographic masthead ends at the paper's top edge. */
+.masthead .ambience{background:linear-gradient(132deg,#f7f2eb,#fcfcfa 71%)}
+.masthead .spread{
+ --inset:max(8vw,calc((100vw - 78rem)/2));
+ --band:clamp(17rem,39svh,23rem);
+ width:100%;padding:0;align-self:stretch;grid-template-columns:var(--inset) 24% 1fr var(--inset);
+ grid-template-rows:auto auto minmax(min-content,1fr);align-content:start;column-gap:0;row-gap:0;
+}
+.masthead .profile{display:contents}
+.masthead #menu .photo{
+  width:auto;aspect-ratio:auto;min-height:var(--band);align-self:stretch;justify-self:stretch;
+  grid-column:1/-1;grid-row:1/3;
+  background:linear-gradient(100deg,#080505 0%,#220e0e 23%,#551819 51%,#701417 84%,#721416);
+}
+.masthead .crop{width:100%;height:100%;mask-image:linear-gradient(90deg,black 17%,#000b 26%,transparent 44%)}
+.masthead .photo img{
+  mask-image:linear-gradient(90deg,transparent,black 16% 74%,transparent 99%);width:auto;height:125%;left:calc(var(--inset) + 10%);transform:translateX(-56.2%);
+}
+.masthead #menu .intro-name,.masthead #menu .intro-role{grid-column:3;z-index:1;margin:0;position:relative;text-align:left}
+.masthead #menu .intro-name{grid-row:1;align-self:end;font-size:clamp(2.25rem,4.8vw,4.6rem);padding-top:1.6rem;color:#fcfcfa}
+.masthead #menu .intro-role{grid-row:2;align-self:start;margin-top:1rem;max-width:35em;padding-bottom:1.6rem;color:#f5eeea;text-wrap:balance;font-size:clamp(1rem,1.33vw,1.25rem)}
+.masthead #menu .intro-role a{color:#ffd3c6}
+.masthead #menu .intro-role a:focus-visible{outline-color:#ffd3c6}
+.masthead #menu .intro-role a:hover{color:white}
+.masthead #menu nav,.masthead .bio-block{grid-row:3;grid-column:2/4}
+.masthead .bio-block{display:block;align-self:center;width:60%;padding-block:2rem 3rem}
+.masthead #menu nav{justify-self:end;align-self:center;padding:2.1rem 3vw 3.2rem 0}
+.masthead #menu nav a{font-size:clamp(2.65rem,min(5vw,8svh),5rem);line-height:1.12}
+.masthead .intro-lead{align-self:center;margin:0;max-width:min(49vw,21em);font-size:clamp(1.5rem,2.46vw,2.45rem);line-height:1.31;letter-spacing:-.018em}
+.masthead .reach{margin:1.5rem 0 0}
+.masthead .spread:has(#bio[aria-expanded=true]) .intro-lead{font-size:clamp(1.25rem,2vw,1.95rem);max-width:min(48vw,24em)}
+
+/* Only the empty borders of the scene fade into the dark page. */
+.corner .ambience{background:radial-gradient(ellipse 75% 85% at 0 85%,#791b19,transparent 83%),linear-gradient(106deg,#300d0f,#210f11 32%,#171415 67%,#161617)}
+.corner #menu .photo{position:absolute;inset:auto auto 0 0;width:min(37vw,39rem);aspect-ratio:1.23;overflow:hidden}
+.corner .crop{mask-image:linear-gradient(90deg,black 0 55%,transparent 81%),linear-gradient(0deg,black 0 59%,transparent 96%);mask-composite:intersect}
+.corner .photo img{width:114%;left:36%;transform:translateX(-56%)}
+.corner .spread{grid-template-columns:28% 40% 26%;column-gap:3%;padding-left:0}
+.corner .profile{grid-column:2;z-index:1}
+.corner #menu nav{grid-column:3;justify-self:end}
+@media(max-width:55.99rem){
+ .masthead .spread{--inset:6vw;--band:clamp(14rem,34svh,20rem);grid-template-columns:var(--inset) 30% 1fr var(--inset)}
+ .masthead .photo img{height:auto;width:min(70vw,calc(var(--band) * 1.68));left:17vw}
+ .masthead .crop{mask-image:linear-gradient(90deg,black 0 26%,transparent 42%),linear-gradient(0deg,black 0 77%,transparent 100%);mask-composite:intersect}
+ .masthead #menu nav{padding-right:0}
+ .masthead #menu nav a{font-size:clamp(2.4rem,6.6vw,3.55rem)}
+ .masthead .spread .intro-lead{max-width:46vw}
+ .masthead .reach,.masthead .spread:has(#bio[aria-expanded=true]) .reach{max-width:47vw}
+ .corner .spread{grid-template-columns:54% 37%;column-gap:9%;align-self:stretch;padding-top:clamp(3.6rem,11svh,10rem)}
+ .corner .profile{grid-column:1;grid-row:1;align-self:start}
+ .corner #menu nav{grid-column:2;grid-row:1;align-self:center}
+ .corner #menu .photo{width:min(59vw,50svh)}
+ .corner .spread{padding-bottom:max(14rem,min(33vw,29svh))}
+}
+@media(max-width:43rem){
+ .oval #menu .photo{width:100%}
+ .oval .photo img{width:355%;top:-55%}
+ .masthead .spread{--inset:5vw;--band:12.4rem;grid-template-columns:var(--inset) 32% 1fr var(--inset);grid-template-rows:auto auto auto auto 1fr}
+ .masthead #menu .intro-name{font-size:clamp(1.45rem,5.8vw,2rem)}
+ .masthead #menu .intro-role{font-size:.92rem;line-height:1.37;margin-top:.65rem}
+ .masthead .photo img{width:min(80vw,20.5rem);left:15vw}
+ .masthead .bio-block{display:contents}
+ .masthead #menu .spread .intro-lead{grid-row:3;grid-column:2/4;margin:1.75rem 0 .7rem;max-width:100%;font-size:1.36rem}
+ .masthead #menu .spread .reach{grid-row:4;grid-column:2/4;margin:0;max-width:100%}
+ .masthead #menu nav{grid-row:5;justify-self:start;padding:1rem 0 3.5rem}
+ .masthead #menu nav a{font-size:clamp(2.25rem,5.7svh,3.25rem)}
+ .corner .spread{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:clamp(2rem,7svh,4.5rem) 0 3.3rem;gap:.85rem}
+ .corner .profile{display:block;align-self:stretch}
+ .corner .profile .intro-role{margin-top:.75rem;max-width:26em}
+ .corner .intro-lead{margin-top:1rem}
+ .corner .reach{margin:0}
+ .corner #menu nav{align-self:flex-end;align-items:flex-end;margin-top:auto;padding-top:1.25rem;z-index:1}
+ .corner #menu nav a{font-size:clamp(2rem,min(10vw,6svh),3rem)}
+ .corner #menu .photo{width:84vw;max-width:26rem}
+ .corner .photo img{left:26%;width:104%}
+ .corner .crop{mask-image:linear-gradient(90deg,black 0 46%,transparent 65%),linear-gradient(0deg,black 0 58%,transparent 96%);mask-composite:intersect}
+}

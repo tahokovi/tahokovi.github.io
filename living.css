@@ -1,0 +1,34 @@
+#tide{position:fixed;inset:0;opacity:0;overflow:hidden;pointer-events:none;background:var(--paper);transition:opacity .46s ease}
+#panorama{position:absolute;inset:0;transform-origin:0 0}
+#panorama canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+html.harbor-peek #tide{opacity:.34}
+#tide::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 48% 34% at 48% 49%,#fcfcfac9,transparent),
+    linear-gradient(0deg,#fcfcfa99,transparent 30%,transparent 70%,#fcfcfac9)
+}
+.ambience{z-index:-1}
+html[data-motion=reduce] #tide{transition:none}
+html .view.sheet.glimpse{visibility:hidden;opacity:0}
+html .view.sheet{transition:none;transform:none;filter:none}
+#menu nav a[data-open=portfolio]{transition:color .22s}
+#menu nav a.chosen[data-open=portfolio]{transform:none}
+/* The menu participates only while the title travels. Never fade it over the completed page. */
+html[data-open=portfolio]:not(.crossing) #menu{display:none}
+html[data-open=portfolio] #menu,html.crossing #menu,html.crossing .ambience{transition:none}
+html.crossing{overflow:clip}
+html.crossing #tide{transition:none}
+html.crossing #tide::after{opacity:0;transition:opacity .38s}
+html.crossing #menu,html.crossing #menu[inert],html.crossing .view.sheet{
+  position:fixed;inset:0;visibility:visible;opacity:1;transform:none;transition:none;
+  pointer-events:none;filter:none;mask-image:none;overflow:visible
+}
+html.crossing #menu{max-width:none}
+html.crossing .view.sheet{overflow:clip}
+html.crossing #menu nav a,html.crossing .sheet .page-head h1{transform-origin:0 0;transition:none}
+html.crossing .ambience{opacity:1}
+html.crossing .view:not(.sheet){visibility:hidden;transition:none}
+@media(max-width:58rem){
+  html.crossing #landscape{overflow:clip}
+  html.crossing #tide{mask-image:linear-gradient(transparent,#000 12% 70%,transparent)}
+}
