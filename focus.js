@@ -1,4 +1,5 @@
-import {entrance} from './living.js'
+import {draftingTable} from './drafting.js'
+import {entrance} from './living.js?v=t1'
 import {createGuide} from './about-guide.js'
 history.scrollRestoration='manual'
 import {fan, closeBranch, openPaper} from './branches/branches.js'
@@ -11,7 +12,7 @@ const views = new Map([...document.querySelectorAll('[data-view]')].map(el=>[el.
 const links = new Map([...menu.querySelectorAll('[data-open]')].map(el=>[el.dataset.open,el]))
 const bio = document.querySelector('#bio')
 const guide=createGuide()
-const living=entrance(menu,views.get('portfolio'),links)
+const living=entrance()
 const original = document.title.split(' | ').pop()
 const initial = new URL(location)
 const system = matchMedia('(prefers-reduced-motion: reduce)')
@@ -74,7 +75,7 @@ function harbor(){
   document.dispatchEvent(new Event(visible?'menu-visible':'menu-hidden'))
 }
 function glimpse(key){
-  if(active||restoring||key===preview)return
+  if(root.dataset.table||active||restoring||key===preview)return
   views.get(preview)?.classList.remove('glimpse')
   links.get(preview)?.classList.remove('chosen')
   preview=links.has(key)?key:null
@@ -86,7 +87,7 @@ function glimpse(key){
 function show(key,focus=true,trigger){
   const previous=active
   if(key===previous&&focus)return
-  const turn=living.before(previous,key,focus)
+  living.peek(false)
   const changingGuide=guide&&(key==='about'||previous==='about')
   const before=changingGuide&&guide.capture(key==='about',trigger)
   active=key
@@ -103,13 +104,12 @@ function show(key,focus=true,trigger){
   for(const [name,view] of views){
     view.classList.remove('glimpse')
     view.classList.toggle('locked',name===page)
-    view.classList.toggle('entering',name===page&&focus&&!turn&&!paused()&&!(guide&&name==='about'))
+    view.classList.toggle('entering',name===page&&focus&&!paused()&&!(guide&&name==='about'))
     view.inert=name!==page
   }
   document.title=key?links.get(key).textContent+' | '+original:original
   scrollTo({top:0,behavior:'instant'})
   if(changingGuide)guide.show(key==='about',before,focus&&(!previous||!key))
-  if(turn)turn()
   if(page){
     const view=views.get(key)
     const settled=()=> {
@@ -129,9 +129,16 @@ function show(key,focus=true,trigger){
   }
   restoring=false
 }
+const table=draftingTable(links.get('portfolio'),paused,()=>{
+  pointer=keyboard=preview=null
+  living.peek(false,true)
+  document.dispatchEvent(new Event('menu-hidden'))
+  shown=false
+})
 function navigate(e,key){
   if(e.button||e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return
   e.preventDefault()
+  if(key==='portfolio'){table.enter();return}
   if(key===active){goHome();return}
   history.pushState({view:key,from:active},'',path(key))
   show(key,true,e.currentTarget)
@@ -166,9 +173,8 @@ for(const el of document.querySelectorAll('.return,.site-name')){
     goHome()
   }
 }
-// Capture before Portfolio closes a disclosure so Escape dismisses one level.
 document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape')return
+  if(root.dataset.table||e.key!=='Escape')return
   if(active==='research'&&closeBranch())return
   if(active)goHome()
   else if(preview){pointer=keyboard=null;glimpse(null)}
@@ -177,11 +183,16 @@ function route(){
   return [...links].find(([,link])=>link.pathname===location.pathname)?.[0]||null
 }
 addEventListener('popstate',e=>{
-  show(route())
+  if(e.state?.reading)return
+  if(route()==='portfolio'){table.enter(true);return}
+  const wasTable=!!root.dataset.table
+  table.leave()
+  show(route(),!wasTable)
 })
 const legacy=location.hash.replace(/^#\/?/,'')
 const paper=legacy&&document.getElementById(legacy)?.matches('.work')
 if(paper)history.replaceState(null,'',path('research')+'#'+legacy)
+else if(legacy==='portfolio')location.replace(path('portfolio'))
 else if(location.pathname==='/'&&links.has(legacy))history.replaceState(null,'',path(legacy))
 else if(location.pathname.endsWith('/index.html')||location.pathname==='/menu/'){
   const canonical=location.pathname.replace(/index\.html$/,'').replace(/^\/menu\/$/,'/')

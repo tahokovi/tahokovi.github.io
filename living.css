@@ -32,3 +32,10 @@ html.crossing .view:not(.sheet){visibility:hidden;transition:none}
   html.crossing #landscape{overflow:clip}
   html.crossing #tide{mask-image:linear-gradient(transparent,#000 12% 70%,transparent)}
 }
+
+#drafting-table{position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;z-index:1000}
+html[data-table]{overflow:hidden}
+html[data-table] #drafting-table{opacity:1;background:transparent}
+html[data-table=open] #drafting-table{pointer-events:auto}
+html[data-table=open] #menu,html[data-table] #menu nav a[data-open=portfolio]{visibility:hidden}
+html[data-table=ruling] #menu[inert]{position:relative;visibility:visible;opacity:1;filter:none;transition:none}
